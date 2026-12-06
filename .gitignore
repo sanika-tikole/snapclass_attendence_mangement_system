@@ -1,0 +1,37 @@
+# Virtual environments
+venv/
+snapclass_env/
+.env/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables and API keys
+.env
+.env.local
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local Streamlit folder (if unnecessary)
+streamlit/
+
+# AI agent configuration
+.agents/
+
+# Library testing file
+check_libraries.py
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
