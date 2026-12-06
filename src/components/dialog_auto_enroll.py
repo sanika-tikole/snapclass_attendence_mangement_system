@@ -19,6 +19,7 @@ def auto_enroll_dialog(subject_code):
         return
     subject = res.data[0]
 
+    # Prevent a duplicate enrollment row before offering the confirmation action.
     check = supabase.table('subject_students').select('*').eq('subject_id', subject['subject_id']).eq('student_id', student_id).execute()
     if check.data:
         st.info('Youre already enrolled!')

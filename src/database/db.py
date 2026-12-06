@@ -49,6 +49,7 @@ def create_subject(subject_code, name, section, teacher_id):
     return response.data
 
 def get_teacher_subjects(teacher_id):
+    # Fetch enrollments and attendance timestamps with subjects so the dashboard can show card totals.
     response = supabase.table('subjects').select("*, subject_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
     subjects = response.data
 
@@ -56,6 +57,7 @@ def get_teacher_subjects(teacher_id):
     for sub in subjects:
         sub['total_students'] = sub.get("subject_students", [{}])[0].get('count', 0) if sub.get('subject_students') else 0
         attendance = sub.get('attendance_logs', [])
+        # Repeated logs with the same timestamp belong to one attendance session.
         unique_sessions = len(set(log['timestamp'] for log in attendance))
         sub['total_classes'] = unique_sessions
 
@@ -93,5 +95,6 @@ def create_attendance(logs):
     return response.data
 
 def get_attendance_for_teacher(teacher_id):
+    # The inner join limits records to subjects owned by this teacher.
     response = supabase.table('attendance_logs').select("*, subjects!inner(*)").eq('subjects.teacher_id', teacher_id).execute()
     return response.data

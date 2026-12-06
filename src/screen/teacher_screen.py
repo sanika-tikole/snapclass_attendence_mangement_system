@@ -146,7 +146,7 @@ def teacher_tab_take_attendance():
                     img_np = np.array(img.convert('RGB'))
                     detected, _, _ = predict_attendance(img_np)
 
-
+                    # Retain which classroom photos contributed to each detected student.
                     if detected:
                         for sid in detected.keys():
                             student_id = int(sid)
@@ -156,6 +156,7 @@ def teacher_tab_take_attendance():
                 enrolled_res = supabase.table('subject_students').select("*, students(*)").eq('subject_id',selected_subject_id ).execute()
                 enrolled_students = enrolled_res.data
 
+                # Attendance is recorded against this subject's roster, not every known student.
                 if not enrolled_students:
                     st.warning('No students enrolled in this course')
                 else:
@@ -262,7 +263,7 @@ def teacher_tab_attendance_records():
     df = pd.DataFrame(data)
 
 
-
+    # Rows from the same timestamp and subject form one teacher-facing session summary.
     summary = (
         df.groupby(['ts_group', 'Time', 'Subject', 'Subject Code'])
         .agg(

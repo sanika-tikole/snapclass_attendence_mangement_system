@@ -21,6 +21,7 @@ def show_attendance_result(df, logs):
     with col2:
         if st.button('Confirm & Save', width='stretch', type='primary'):
             try:
+                # Attendance is persisted only after the teacher confirms the reviewed results.
                 create_attendance(logs)
                 st.toast("Attendance taken")
                 st.session_state.attendance_images = []

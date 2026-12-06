@@ -14,6 +14,7 @@ def main():
     if 'login_type' not in st.session_state:
         st.session_state['login_type'] = None
 
+    # The selected portal controls which top-level screen is rendered.
     match st.session_state['login_type']:
         case 'teacher':
             teacher_screen()
@@ -27,6 +28,7 @@ def main():
 
     join_code = st.query_params.get('join-code')
     if join_code:
+        # Route shared subject links through student login before showing the enrollment dialog.
         if st.session_state.login_type != 'student':
             st.session_state.login_type = 'student'
             st.rerun()

@@ -26,6 +26,7 @@ def voice_attendance_dialog(selected_subject_id):
             if not enrolled_students:
                 st.warning('No students enrolled in this course')
                 return
+            # Only students with saved voice embeddings can be identified from this recording.
             candidates_dict = {
                 s['students']['student_id'] : s['students']['voice_embedding'] 
                 for s in enrolled_students if s['students'].get('voice_embedding')
@@ -46,6 +47,7 @@ def voice_attendance_dialog(selected_subject_id):
 
             for node in enrolled_students:
                 student = node['students']
+                # Keep every roster member in the results, including students not detected in the audio.
                 score  = detected_scores.get(student['student_id'], 0.0)
                 is_present= bool(score>0)
 

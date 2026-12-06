@@ -40,6 +40,7 @@ def student_dashboard():
         subjects = get_student_subjects(student_id)
         logs = get_student_attendance(student_id)
 
+    # Aggregate individual attendance rows into totals used by each subject card.
     stats_map = {}
 
     for log in logs:
@@ -116,6 +117,7 @@ def student_screen():
                 st.warning('multiple faces detected')
             else:
                 if detected:
+                    # The face pipeline returns IDs; load the matching profile for the session.
                     student_id=list(detected.keys())[0]
                     all_students=get_all_students()
                     student=next((s for s in all_students if s['student_id']==student_id),None)
@@ -128,6 +130,7 @@ def student_screen():
                         time.sleep(1)
                         st.rerun()
                 else:
+                    # Registration is offered only after exactly one face was detected but not matched.
                     st.warning('face not recognized you might be new student')
                     show_registration=True
     if show_registration:
@@ -153,6 +156,7 @@ def student_screen():
                         face_emb=encodings[0].tolist()
                         voice_emb=None
                         if audio_data:
+                            # Voice is optional; when recorded, store its embedding with the new profile.
                             voice_emb=get_voice_embedding(audio_data.read())
 
                         response_data=create_student(new_name.strip(),face_embedding=face_emb,voice_embedding=voice_emb)
