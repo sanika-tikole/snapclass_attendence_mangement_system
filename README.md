@@ -1,4 +1,6 @@
-# SnapClass ###### live demo:-```https://fitnex-ai-gym-coach.streamlit.app/```
+# SnapClass 
+
+###### live demo:-```https://fitnex-ai-gym-coach.streamlit.app/```
 
 SnapClass is a Streamlit attendance app for teachers and students. Teachers can manage subjects and record attendance from classroom photos or audio. Students can create a face profile, sign in with the camera, and enroll in subjects using a code or a shared link.
 
